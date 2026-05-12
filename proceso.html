@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solicitud en proceso</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #7e57c2, #00c4b3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      color: #fff;
+    }
+    .mensaje {
+      background: rgba(255,255,255,0.15);
+      padding: 40px;
+      border-radius: 16px;
+      text-align: center;
+      max-width: 420px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      animation: fadeIn 1.2s ease-in-out;
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    p {
+      font-size: 16px;
+      margin-bottom: 25px;
+    }
+    /* Loader animado */
+    .loader {
+      border: 6px solid rgba(255,255,255,0.3);
+      border-top: 6px solid #fff;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      margin: 0 auto;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="mensaje">
+    <h1 id="titulo">✅ Tu solicitud está en proceso</h1>
+    <p id="texto">Estamos revisando tu información. Pronto te daremos una respuesta.</p>
+    <div class="loader" id="loader"></div>
+  </div>
+
+  <script>
+    // Después de 4 segundos, ocultar loader y mostrar mensaje final
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+      document.getElementById('titulo').textContent = "🎉 Solicitud registrada exitosamente";
+      document.getElementById('texto').textContent = "Gracias por usar Yape. Te contactaremos pronto.";
+    }, 4000);
+  </script>
+</body>
+</html>
